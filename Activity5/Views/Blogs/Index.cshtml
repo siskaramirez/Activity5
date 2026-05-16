@@ -1,0 +1,41 @@
+﻿@{
+	ViewData["Title"] = "Create Post";
+}
+
+@model Activity5.Models.AddBlogPostViewModel;
+
+<div class="container d-flex justify-content-center mt-5">
+    <div class="col-md-9 shadow-lg rounded-5 bg-body-secondary p-5">
+        <h3><strong>Create a Blog Post</strong></h3>
+        <form method="post" asp-action="Add" asp-controller="Blogs">
+            <div class="row mt-4 mb-3">
+                <div class="col">
+                    <label asp-for="Title" class="form-label">Title</label>
+                    <input type="text" asp-for="Title" class="form-control" placeholder="Enter title" required>
+                </div>
+                <div class="col">
+                    <label asp-for="Genre" class="form-label">Genre</label>
+                    <select asp-for="Genre" class="form-select" required>
+                        <option value="" selected disabled>Open this genre menu</option>
+                        <option value="Fantasy">Fantasy</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Action">Action</option>
+                        <option value="Horror">Horror</option>
+                        <option value="Comedy">Comedy</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Content" class="form-label">Content</label>
+                <textarea asp-for="Content" class="form-control" rows="3" placeholder="Enter content" required></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Author" class="form-label">Author</label>
+                <input type="text" asp-for="Author" class="form-control" placeholder="Enter author name" required>
+            </div>
+            <div class="text-center mt-4">
+                <button class="btn btn-success px-5 py-2" type="submit">Save</button>
+            </div>
+        </form>
+    </div>
+</div>

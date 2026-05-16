@@ -1,0 +1,53 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+	ViewData["Title"] = "Edit Post";
+}
+
+@model Activity5.Models.Entities.BlogPost
+
+@if (Model is null)
+{
+    <p>Student not found.</p>
+}
+else
+{
+    <div class="container d-flex justify-content-center mt-5">
+        <div class="col-md-9 shadow-lg rounded-5 bg-body-secondary p-5">
+            <h3><strong>Modify Blog Post</strong></h3>
+            <form method="post" asp-action="Edit" asp-controller="Blogs">
+                <input type="hidden" asp-for="Id"/>
+                <div class="row mt-4 mb-3">
+                    <div class="col">
+                        <label asp-for="Title" class="form-label"></label>
+                        <input asp-for="Title" class="form-control"/>
+                    </div>
+                    <div class="col">
+                        <label asp-for="Genre" class="form-label"></label>
+                        <select asp-for="Genre" class="form-select">
+                            <option value="Fantasy">Fantasy</option>
+                            <option value="Drama">Drama</option>
+                            <option value="Action">Action</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Comedy">Comedy</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Content" class="form-label"></label>
+                    <textarea asp-for="Content" class="form-control" rows="3"></textarea>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Author" class="form-label"></label>
+                    <input asp-for="Author" class="form-control"/>
+                </div>
+                <div class="d-flex gap-2 mt-4 pt-2">
+                    <button type="submit" class="btn btn-primary px-3">Save Changes</button>
+                    <button type="submit" formaction="/Blogs/Delete/@Model.Id" class="btn btn-danger px-3">Delete Post</button>
+                    <a asp-action="List" asp-controller="Blogs" class="btn btn-outline-secondary px-4 ms-auto">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+}

@@ -1,0 +1,42 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+	ViewData["Title"] = "List of Blog Posts";
+}
+
+@model List<Activity5.Models.Entities.BlogPost>
+
+<div class="container py-5">
+    <h2 class="text-center mb-4 fw-bold">Blog Posts</h2>
+    <div class="table-responsive shadow-lg rounded-4">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark text-center">
+                <tr>
+                    <th scope="col" style="width: 15%;">Title</th>
+                    <th scope="col" style="width: 45%;">Content</th>
+                    <th scope="col" style="width: 15%;">Genre</th>
+                    <th scope="col" style="width: 15%;">Author</th>
+                    <th scope="col" style="width: 10%;"> </th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var post in Model)
+                {
+                    <tr class="text-center">
+                        <td>@post.Title</td>
+                        <td>@post.Content</td>
+                        <td>@post.Genre</td>
+                        <td>@post.Author</td>
+                        <td class="text-center">
+                            <a class="btn btn-outline-primary btn-sm px-3 rounded-pill"
+                               asp-controller="Blogs"
+                               asp-action="Edit"
+                               asp-route-id="@post.Id">Edit</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
